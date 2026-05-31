@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNC ENERGY | Industrial Climate-Tech & Bioenergy IoT Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        },
+                        cyan: {
+                            500: '#06B6D4',
+                        },
+                        emerald: {
+                            500: '#10B981',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'ui-sans-serif', 'system-ui'],
+                        heading: ['Syne', 'Clash Display', 'ui-sans-serif', 'system-ui']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            background-color: #020617;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        .font-heading {
+            font-family: 'Syne', sans-serif;
+        }
+        /* Grid Overlay Mask overlaying utility framework */
+        .grid-blueprint {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+        }
+        .glow-border:hover {
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.05);
+        }
+    </style>
+</head>
+<body class="grid-blueprint min-h-screen selection:bg-cyan-500/30 selection:text-cyan-400">
+
+    <header class="bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-800 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-6 h-6 flex items-center justify-center">
+                    <span class="absolute inset-0 border border-cyan-500 rounded-sm group-hover:rotate-45 transition-transform duration-300"></span>
+                    <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                </div>
+                <span class="font-heading tracking-widest text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">SYNC ENERGY</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-tight text-slate-400">
+                <a href="#solutions" class="hover:text-cyan-400 transition-colors duration-200">Solutions</a>
+                <a href="#technology" class="hover:text-cyan-400 transition-colors duration-200">Technology</a>
+                <a href="#economics" class="hover:text-cyan-400 transition-colors duration-200">Market Economics</a>
+                <a href="#roadmap" class="hover:text-cyan-400 transition-colors duration-200">Strategic Roadmap</a>
+                <a href="#impact" class="hover:text-cyan-400 transition-colors duration-200">Regional Impact</a>
+            </div>
+
+            <div class="hidden md:block">
+                <a href="#gateway" class="border border-cyan-500 text-cyan-400 px-5 py-2.5 text-xs tracking-wider uppercase font-semibold rounded-sm hover:bg-cyan-500/10 transition-all duration-200 shadow-[0_0_15px_rgba(6,182,212,0.1)]">
+                    Initiate Deployment
+                </a>
+            </div>
+
+            <button onclick="toggleMobileNav()" class="md:hidden text-slate-400 hover:text-white focus:outline-none">
+                <svg id="nav-icon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </nav>
+        
+        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-slate-950/95 px-6 py-6 space-y-4 text-center">
+            <a href="#solutions" onclick="toggleMobileNav()" class="block text-slate-400 hover:text-cyan-400 py-2">Solutions</a>
+            <a href="#technology" onclick="toggleMobileNav()" class="block text-slate-400 hover:text-cyan-400 py-2">Technology</a>
+            <a href="#economics" onclick="toggleMobileNav()" class="block text-slate-400 hover:text-cyan-400 py-2">Market Economics</a>
+            <a href="#roadmap" onclick="toggleMobileNav()" class="block text-slate-400 hover:text-cyan-400 py-2">Strategic Roadmap</a>
+            <a href="#impact" onclick="toggleMobileNav()" class="block text-slate-400 hover:text-cyan-400 py-2">Regional Impact</a>
+            <a href="#gateway" onclick="toggleMobileNav()" class="block border border-cyan-500 text-cyan-400 py-2.5 rounded-sm uppercase tracking-wider text-xs font-semibold hover:bg-cyan-500/10 transition-all">Initiate Deployment</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 md:px-12">
+
+        <section id="solutions" class="py-24 border-b border-slate-900 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-800 rounded-sm">
+                    <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                    <span class="text-xs font-mono uppercase tracking-widest text-slate-400">v2.4 Live Infrastructure Framework</span>
+                </div>
+                
+                <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.1]">
+                    Smart Bioenergy Infrastructure. <br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-slate-200 to-slate-500">Engineered for Emerging Markets.</span>
+                </h1>
+                
+                <p class="text-slate-400 text-lg leading-relaxed max-w-2xl">
+                    Sync Energy transforms millions of tonnes of unutilized organic waste into continuous decentralized power, clean biomethane, and organic soil enhancement—driven by real-time IoT telemetry at the point of origin.
+                </p>
+
+                <div class="grid grid-cols-2 gap-4 max-w-md pt-2">
+                    <div class="border border-slate-800 bg-slate-900/40 p-4 rounded-sm">
+                        <span class="font-mono text-cyan-400 block text-xl font-bold">[ 90% ]</span>
+                        <span class="text-xs uppercase tracking-wider text-slate-500 font-medium">Methane Mitigation Rate</span>
+                    </div>
+                    <div class="border border-slate-800 bg-slate-900/40 p-4 rounded-sm">
+                        <span class="font-mono text-emerald-400 block text-xl font-bold">[ 65% ]</span>
+                        <span class="text-xs uppercase tracking-wider text-slate-500 font-medium">Energy Cost Reduction</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#gateway" class="bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold text-sm uppercase tracking-wider px-8 py-4 rounded-sm text-center transition-all duration-200 shadow-lg shadow-cyan-600/10">
+                        Deploy a Pilot Plant
+                    </a>
+                    <a href="#gateway" class="border border-slate-700 hover:border-slate-500 text-slate-300 font-semibold text-sm uppercase tracking-wider px-8 py-4 rounded-sm text-center transition-all duration-200 bg-slate-900/20 backdrop-blur-sm">
+                        Access Investor Portal
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <div class="relative bg-slate-900 border border-slate-800 rounded-sm p-4 aspect-[4/3] flex flex-col justify-between overflow-hidden shadow-2xl shadow-slate-950">
+                    <div class="flex items-center justify-between border-b border-slate-800/60 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500/60"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/60"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500/60"></span>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">System::SIM_FLAME_TEST_09</span>
+                    </div>
+
+                    <div class="relative flex-1 my-4 bg-gradient-to-b from-slate-950 to-slate-900 rounded-sm flex items-center justify-center overflow-hidden border border-slate-800">
+                        <div class="absolute bottom-0 w-48 h-48 bg-gradient-to-t from-cyan-500/20 via-orange-500/40 to-transparent rounded-full blur-3xl animate-pulse"></div>
+                        <div class="absolute bottom-0 w-24 h-32 bg-gradient-to-t from-blue-600/30 via-cyan-400/50 to-transparent rounded-full blur-xl mix-blend-screen animate-bounce"></div>
+                        
+                        <div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+                            <div class="w-full h-px bg-slate-500"></div>
+                            <div class="absolute h-full w-px bg-slate-500"></div>
+                            <div class="w-24 h-24 border border-dashed border-slate-400 rounded-full"></div>
+                        </div>
+
+                        <div class="absolute bottom-4 left-4 font-mono text-[10px] text-cyan-400 space-y-0.5 bg-slate-950/80 p-2 border border-slate-800 rounded-sm backdrop-blur-xs">
+                            <p>CH4_FLOW: 45.2 L/m</p>
+                            <p>TEMP_CORE: 1420.5°C</p>
+                            <p>O2_MIX_RATIO: 1:4.2</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="animate-pulse bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono tracking-wider uppercase px-2.5 py-1 rounded-full">
+                            Status: 100% Technical Feasibility Confirmed
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-500">EaaS_Ecosystem_Verified</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="py-24 border-b border-slate-900">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-500 block mb-3">// Systemic Friction Parameters</span>
+                <h2 class="font-heading text-3xl sm:text-4xl text-white tracking-tight">The Disconnected Grid vs. An Abundance of Waste</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 items-center">
+                <div class="lg:col-span-4 border border-slate-800 bg-slate-900/20 backdrop-blur-sm p-8 rounded-sm relative group overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-cyan-500/50"></div>
+                    <span class="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-4">CRITICAL BLOCK A // THE ENERGY ACCESS GAP</span>
+                    <div class="font-heading text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 tracking-normal">
+                        85,000,000+
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        According to the World Bank, over 85 million citizens lack reliable electricity access, marking the single largest energy gap globally. This structural ceiling stifles local manufacturing capacity.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-3 flex flex-col items-center justify-center py-4 lg:py-0">
+                    <div class="h-8 lg:h-px w-px lg:w-full bg-gradient-to-b lg:bg-gradient-to-r from-cyan-500/40 via-emerald-500/40 to-slate-800"></div>
+                    <div class="my-2 px-3 py-1 bg-slate-900 border border-slate-800 rounded-sm font-mono text-[10px] uppercase tracking-widest text-cyan-400 whitespace-nowrap shadow-sm">
+                        [ DATA ACCESS DISCONNECT ]
+                    </div>
+                    <div class="h-8 lg:h-px w-px lg:w-full bg-gradient-to-t lg:bg-gradient-to-l from-emerald-500/40 via-cyan-500/40 to-slate-800"></div>
+                </div>
+
+                <div class="lg:col-span-4 border border-slate-800 bg-slate-900/20 backdrop-blur-sm p-8 rounded-sm relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 w-1 h-full bg-emerald-500/50"></div>
+                    <span class="text-xs font-mono text-slate-500 uppercase tracking-widest block mb-4">CRITICAL BLOCK B // THE WASTE RESOURCE CRISIS</span>
+                    <div class="font-heading text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 tracking-normal">
+                        32,000,000 T
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Nigeria generates over 32M tonnes of waste annually, with organic matter accounting for 50-60%. Left to decompose openly, it vents heavy methane hazards into our atmosphere according to the UNEP.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions" class="py-24 border-b border-slate-900">
+            <div class="max-w-3xl mb-16">
+                <span class="text-xs font-mono uppercase tracking-widest text-emerald-500 block mb-3">// Closed-Loop Decentralized Deployment Matrix</span>
+                <h2 class="font-heading text-3xl sm:text-4xl text-white tracking-tight mb-4">One Raw Feedstock Input. Three Industrial Utilities.</h2>
+                <p class="text-slate-400">
+                    We install automated, decentralized anaerobic biodigestion setups straight at major agro-clusters and waste sites, bypassing fragile municipal transport networks completely.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="border border-slate-800 bg-slate-950 p-8 rounded-sm glow-border transition-all duration-300 flex flex-col justify-between space-y-12">
+                    <div class="space-y-4">
+                        <span class="font-mono text-xs text-cyan-500 tracking-wider font-semibold block">01 / Compressed Fuel Assets</span>
+                        <h3 class="font-heading text-xl text-white tracking-tight">Bio-LNG & Biomethane Cylinders</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Purifying raw biogas into high-purity compressed biomethane cylinders and transportable storage bags for localized commercial thermal replacements.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-900 pt-4 flex items-center justify-between text-xs font-mono text-slate-500">
+                        <span>Purity Level: &gt;95% CH4</span>
+                        <span>Utility Class: Commercial</span>
+                    </div>
+                </div>
+
+                <div class="border border-slate-800 bg-slate-950 p-8 rounded-sm glow-border transition-all duration-300 flex flex-col justify-between space-y-12">
+                    <div class="space-y-4">
+                        <span class="font-mono text-xs text-emerald-500 tracking-wider font-semibold block">02 / Certified Bio-Fertilizer</span>
+                        <h3 class="font-heading text-xl text-white tracking-tight">Organic Digestate NPK Matrix</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Refining recovered biological digestate and optimizing it with specific macro-compounds to create market-ready NPK organic crop enhancers.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-900 pt-4 flex items-center justify-between text-xs font-mono text-slate-500">
+                        <span>Form Factor: Liquid/Granular</span>
+                        <span>Soil Impact: +40% Yield</span>
+                    </div>
+                </div>
+
+                <div class="border border-slate-800 bg-slate-950 p-8 rounded-sm glow-border transition-all duration-300 flex flex-col justify-between space-y-12">
+                    <div class="space-y-4">
+                        <span class="font-mono text-xs text-purple-400 tracking-wider font-semibold block">03 / Energy-as-a-Service (EaaS)</span>
+                        <h3 class="font-heading text-xl text-white tracking-tight">Decentralized Power Infrastructure</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Transitioning into a predictable utility model that directly powers converted, biogas-enabled generator setups via pay-per-use subscriptions.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-900 pt-4 flex items-center justify-between text-xs font-mono text-slate-500">
+                        <span>Output Class: continuous kVA</span>
+                        <span>SLA Metrics: 98.8% Uptime</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="technology" class="py-24 border-b border-slate-900">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-500 block mb-3">// Hardware Shell Layer Core Telemetry Architecture</span>
+                <h2 class="font-heading text-3xl sm:text-4xl text-white tracking-tight mb-4">Converting Biological Uncertainty into Real-Time Software Insights</h2>
+                <p class="text-slate-400">
+                    Traditional anaerobic digesters frequently fail due to unmonitored thermal tracking errors and rapid pH shifts. Sync Energy introduces an advanced computing shell layer governed by central ESP32 processing engines.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-sm shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-800 gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <div>
+                            <p class="text-xs font-mono tracking-wider font-bold text-white uppercase">NODE_CLUSTER_ZARIA_004 // LIVESTOCK AGRO</p>
+                            <p class="text-[10px] font-mono text-slate-500">Uptime: 2,412 Hours Continuous Sync Operational Lifecycle</p>
+                        </div>
+                    </div>
+                    <button onclick="mutateTelemetryTelemetryData()" class="px-4 py-2 border border-slate-700 hover:border-cyan-500/50 bg-slate-950 rounded-sm font-mono text-xs text-cyan-400 tracking-wider uppercase transition-all">
+                        ⚡ Inject Operational Variation Simulation
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-950 border border-slate-800/80 p-5 rounded-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-mono uppercase text-slate-500 tracking-wider">01 // THERMAL COMPLIANCE</span>
+                            <span class="text-[10px] font-mono text-cyan-500 px-1.5 py-0.5 bg-cyan-500/5 rounded-sm">MESOPHILIC</span>
+                        </div>
+                        <div class="my-4">
+                            <span id="telemetry-temp" class="text-3xl font-mono font-bold text-white tracking-tight">36.8°C</span>
+                        </div>
+                        <p class="text-[10px] font-mono text-slate-500 uppercase tracking-tight">DS18B20 Waterproof Array Input Status: <span class="text-emerald-400">STABLE</span></p>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800/80 p-5 rounded-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-mono uppercase text-slate-500 tracking-wider">02 // CHEMICAL BALANCING</span>
+                            <span class="text-[10px] font-mono text-emerald-500 px-1.5 py-0.5 bg-emerald-500/5 rounded-sm">OPTIMAL ACID</span>
+                        </div>
+                        <div class="my-4">
+                            <span id="telemetry-ph" class="text-3xl font-mono font-bold text-white tracking-tight">6.9 pH</span>
+                        </div>
+                        <p class="text-[10px] font-mono text-slate-500 uppercase tracking-tight">Liquid BNC Probe Feedback Lifecycle: <span class="text-emerald-400">OPTIMAL</span></p>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800/80 p-5 rounded-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-mono uppercase text-slate-500 tracking-wider">03 // INFEED DIGESTION LOAD</span>
+                            <span class="text-[10px] font-mono text-amber-500 px-1.5 py-0.5 bg-amber-500/5 rounded-sm">HYDRAULIC TIME</span>
+                        </div>
+                        <div class="my-4">
+                            <span id="telemetry-weight" class="text-3xl font-mono font-bold text-white tracking-tight">8.5 kg/h</span>
+                        </div>
+                        <p class="text-[10px] font-mono text-slate-500 uppercase tracking-tight">HX711 Amplifier Matrix Logging Active: <span class="text-emerald-400">TRUE</span></p>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800/80 p-5 rounded-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] font-mono uppercase text-slate-500 tracking-wider">04 // METHANE SAFETY ARRAY</span>
+                            <span class="text-[10px] font-mono text-rose-500 px-1.5 py-0.5 bg-rose-500/5 rounded-sm">SECURE METER</span>
+                        </div>
+                        <div class="my-4">
+                            <span id="telemetry-leak" class="text-3xl font-mono font-bold text-emerald-400 tracking-tight">0 ppm</span>
+                        </div>
+                        <p class="text-[10px] font-mono text-slate-500 uppercase tracking-tight">MQ-4 Methane Sensor Matrix: <span class="text-emerald-400">ONLINE</span> (50ppm limit)</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 bg-slate-950 border border-slate-800 p-4 rounded-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Live Continuous Data Pipeline Vector Grid Feed (CH4 Yield Coefficient Variant)</span>
+                        <span id="telemetry-timestamp" class="text-[10px] font-mono text-cyan-500">SYS_STREAM::READY</span>
+                    </div>
+                    <div class="h-20 w-full overflow-hidden relative">
+                        <svg class="w-full h-full" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                            <path id="sparkline-path" d="M 0 50 Q 100 20, 200 60 T 400 40 T 600 70 T 800 30 T 1000 50" fill="none" stroke="#06B6D4" stroke-width="2" class="transition-all duration-500"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="economics" class="py-24 border-b border-slate-900">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-500 block mb-3">// Commercial Deployment Scale Metrics</span>
+                <h2 class="font-heading text-3xl sm:text-4xl text-white tracking-tight">Capturing a Multi-Billion-Dollar Addressable Universe</h2>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-800 rounded-sm mb-12 bg-slate-900/10">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-800 bg-slate-900/50 font-mono text-xs uppercase tracking-wider text-slate-400">
+                            <th class="p-5 font-semibold">Market Penetration Tier</th>
+                            <th class="p-5 font-semibold">Valuation Matrix Core Scale</th>
+                            <th class="p-5 font-semibold">Core Addressable Demographic Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-y-slate-800 font-sans text-sm text-slate-300">
+                        <tr class="hover:bg-slate-900/30 transition-colors">
+                            <td class="p-5 font-mono font-bold text-white">TAM (Total Addressable Market)</td>
+                            <td class="p-5 text-cyan-400 font-semibold font-mono">$50B+ Valuation</td>
+                            <td class="p-5 text-slate-400">Global organic agro-processing loops, structural municipal waste streams, and off-grid distributed commercial bioenergy markets.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-900/30 transition-colors">
+                            <td class="p-5 font-mono font-bold text-white">SAM (Serviceable Addressable Market)</td>
+                            <td class="p-5 text-cyan-400 font-semibold font-mono">$1.5B – $3.0B Scale</td>
+                            <td class="p-5 text-slate-400">Sub-Saharan regional agro-processing hubs, food processing factories, and dense livestock clusters dependent on diesel.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-900/30 transition-colors">
+                            <td class="p-5 font-mono font-bold text-white">SOM (Serviceable Obtainable Market)</td>
+                            <td class="p-5 text-emerald-400 font-semibold font-mono">High Probability Anchors</td>
+                            <td class="p-5 text-slate-400">Targeting regional livestock networks, commercial cassava clusters, and rural agro-processing mills spending heavy budgets on diesel variables.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="roadmap" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border border-slate-800 bg-slate-950 p-6 rounded-sm relative">
+                    <div class="absolute top-0 left-4 -translate-y-1/2 px-2 py-0.5 bg-cyan-500 text-slate-950 font-mono text-[10px] uppercase font-bold tracking-widest rounded-sm">PHASE 3 // UNIT REVENUES</div>
+                    <h4 class="font-heading text-lg text-white mb-4 mt-2">Unitized Direct Commercial Product Logistics</h4>
+                    <ul class="space-y-3 font-sans text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5"><span class="text-cyan-500 mt-1 font-mono">▪</span> Pay-per-fill compressed biomethane cylinders configured for immediate factory boiler integration.</li>
+                        <li class="flex items-start gap-2.5"><span class="text-cyan-500 mt-1 font-mono">▪</span> High-volume organic bio-fertilizer packaging distributed to regional multi-site farmer associations.</li>
+                        <li class="flex items-start gap-2.5"><span class="text-cyan-500 mt-1 font-mono">▪</span> Component configuration fees collected during engineering calibration of processing points.</li>
+                    </ul>
+                </div>
+
+                <div class="border border-slate-800 bg-slate-950 p-6 rounded-sm relative">
+                    <div class="absolute top-0 left-4 -translate-y-1/2 px-2 py-0.5 bg-emerald-500 text-slate-950 font-mono text-[10px] uppercase font-bold tracking-widest rounded-sm">PHASE 5 // MATURITY INFRASTRUCTURE</div>
+                    <h4 class="font-heading text-lg text-white mb-4 mt-2">Macro System Contracts & Utility Subscriptions</h4>
+                    <ul class="space-y-3 font-sans text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5"><span class="text-emerald-500 mt-1 font-mono">▪</span> Long-term commercial Power Purchase Agreements (PPAs) signed directly with regional industrial zones.</li>
+                        <li class="flex items-start gap-2.5"><span class="text-emerald-500 mt-1 font-mono">▪</span> Turnkey third-party Engineering, Procurement, and Construction (EPC) industrial asset delivery contract suites.</li>
+                        <li class="flex items-start gap-2.5"><span class="text-emerald-500 mt-1 font-mono">▪</span> Certified Carbon Credit financing offsets verified via distributed ledger real-time IoT proof.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="gateway" class="py-24 max-w-4xl mx-auto">
+            <div class="border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 p-8 sm:p-12 rounded-sm relative overflow-hidden shadow-2xl">
+                <span class="absolute top-2 left-2 text-[10px] font-mono text-slate-700 pointer-events-none">+ SYNC_ENG</span>
+                <span class="absolute bottom-2 right-2 text-[10px] font-mono text-slate-700 pointer-events-none">GATEWAY_v2.4_SECURE +</span>
+                
+                <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                    <h2 class="font-heading text-3xl sm:text-4xl text-white tracking-tight">Co-Author the Future of Distributed Power</h2>
+                    <p class="text-slate-400 text-sm">
+                        We are actively accepting strategic development inquiries from impact investment partners, industrial agro-processors, and engineering collaborators.
+                    </p>
+                </div>
+
+                <form id="strategicForm" onsubmit="handleFormSubmission(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block font-mono text-[10px] uppercase text-slate-400 tracking-wider">Corporate Entity Name *</label>
+                            <input type="text" required placeholder="e.g., Agrotech Industrial Ltd" class="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 rounded-sm p-3 font-sans text-sm text-white focus:outline-none transition-colors">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block font-mono text-[10px] uppercase text-slate-400 tracking-wider">Business Email Vector *</label>
+                            <input type="email" required placeholder="e.g., infrastructure@corp.com" class="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 rounded-sm p-3 font-sans text-sm text-white focus:outline-none transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block font-mono text-[10px] uppercase text-slate-400 tracking-wider">Strategic Target Vertical *</label>
+                        <select required class="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 rounded-sm p-3 font-sans text-sm text-slate-400 focus:outline-none transition-colors">
+                            <option value="" disabled selected>[ Select Your Strategic Target Vertical ]</option>
+                            <option value="investor">[ Impact Capital Allocator Investor ]</option>
+                            <option value="pilot">[ Agricultural Industrial Site Owner Pilot Partner ]</option>
+                            <option value="developer">[ Technical System Co-Developer / Specialist ]</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block font-mono text-[10px] uppercase text-slate-400 tracking-wider">Project Scope Parameters Summary *</label>
+                        <textarea required rows="4" placeholder="Outline estimated biomass feedstocks metrics volume or capital allocation timelines..." class="w-full bg-slate-950 border border-slate-800 focus:border-cyan-500 rounded-sm p-3 font-sans text-sm text-white focus:outline-none transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full border border-cyan-500 text-cyan-400 font-mono text-xs uppercase tracking-widest font-bold p-4 rounded-sm hover:bg-cyan-500/10 transition-all duration-200">
+                        Initiate Strategic Deployment Context
+                    </button>
+                    
+                    <p id="form-feedback" class="hidden text-center text-xs font-mono text-emerald-400 animate-pulse pt-2"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-900 bg-slate-950 mt-12 py-8 text-center text-xs font-mono text-slate-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Sync Energy Ecosystem Infrastructure Inc. All Technical Rights Reserved.</p>
+            <p class="text-slate-600">Classification: Level-3 Industrial Climate-Tech Architecture</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile drawer navigation infrastructure
+        function toggleMobileNav() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('nav-icon');
+            menu.classList.toggle('hidden');
+            
+            if (menu.classList.contains('hidden')) {
+                icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>`;
+            } else {
+                icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>`;
+            }
+        }
+
+        // Handle Form Submission context gracefully
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.textContent = "[ SUCCESS ] SECURE HANDSHAKE INITIALIZED. A SENIOR FRONTEND INDUSTRIAL ENGINEER WILL RESPOND WITHIN 24H CORE CYCLES.";
+            feedback.classList.remove('hidden');
+            document.getElementById('strategicForm').reset();
+        }
+
+        // Telemetry simulated variations mutations database matrix arrays
+        const telemetryVariations = [
+            { temp: "36.8°C", ph: "6.9 pH", weight: "8.5 kg/h", leak: "0 ppm", safetyColor: "text-emerald-400", path: "M 0 50 Q 100 20, 200 60 T 400 40 T 600 70 T 800 30 T 1000 50" },
+            { temp: "37.2°C", ph: "7.1 pH", weight: "9.2 kg/h", leak: "4 ppm", safetyColor: "text-emerald-400", path: "M 0 60 Q 120 40, 240 20 T 480 80 T 720 40 T 840 60 T 1000 30" },
+            { temp: "35.9°C", ph: "6.6 pH", weight: "7.8 kg/h", leak: "0 ppm", safetyColor: "text-emerald-400", path: "M 0 40 Q 80 70, 180 30 T 360 60 T 540 20 T 720 80 T 1000 40" },
+            { temp: "38.5°C", ph: "7.4 pH", weight: "11.1 kg/h", leak: "12 ppm", safetyColor: "text-amber-400", path: "M 0 30 Q 150 80, 300 40 T 600 90 T 750 30 T 900 70 T 1000 60" }
+        ];
+        
+        let currentTelemetryIndex = 0;
+
+        function mutateTelemetryTelemetryData() {
+            currentTelemetryIndex = (currentTelemetryIndex + 1) % telemetryVariations.length;
+            const data = telemetryVariations[currentTelemetryIndex];
+            
+            // Apply DOM mutation parameters smoothly
+            document.getElementById('telemetry-temp').textContent = data.temp;
+            document.getElementById('telemetry-ph').textContent = data.ph;
+            document.getElementById('telemetry-weight').textContent = data.weight;
+            
+            const leakElement = document.getElementById('telemetry-leak');
+            leakElement.textContent = data.leak;
+            leakElement.className = `text-3xl font-mono font-bold tracking-tight ${data.safetyColor}`;
+            
+            // Mutate SVG Vector Line Points 
+            document.getElementById('sparkline-path').setAttribute('d', data.path);
+            
+            // Timestamp update signature log
+            const now = new Date();
+            document.getElementById('telemetry-timestamp').textContent = `SYS_STREAM::MUTATED_${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`;
+        }
+    </script>
+</body>
+</html>
